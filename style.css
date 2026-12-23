@@ -1,0 +1,130 @@
+@font-face{font-family:"Bodoni Moda";src:url(fonts/bodoni.woff2) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"Bodoni Moda";src:url(fonts/bodoni-italic.woff2) format("woff2");font-weight:400 500;font-style:italic;font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url(fonts/hanken.woff2) format("woff2");font-weight:400 600;font-display:swap}
+
+:root{color-scheme:light;--paper:#F1F0F6;--ink:#1A1250;--red:#C4164C;--gut:clamp(20px,3.4vw,64px);--ease:cubic-bezier(.2,.8,.2,1);--serif:"Bodoni Moda",Didot,"Bodoni MT",serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,p,ul{margin:0;padding:0}
+ul{list-style:none}
+h1,h2{font-family:var(--serif);font-weight:400;font-optical-sizing:auto;letter-spacing:-.03em;line-height:1;text-wrap:balance}
+a{color:inherit}
+canvas{display:block;width:100%;height:100%}
+:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+::selection{background:var(--red);color:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;z-index:9;left:12px;top:-80px;background:var(--ink);color:var(--paper);padding:12px 18px}
+.skip:focus{top:12px}
+
+/* Header: steps aside going down, returns going up */
+.bar{position:fixed;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;padding:14px var(--gut);font-weight:500;transition:transform .5s var(--ease),background .3s}
+.bar.set{background:var(--paper)}
+.bar.away:not(:focus-within){transform:translateY(-100%)}
+.bar nav{display:flex;gap:clamp(18px,2.4vw,36px)}
+.bar a{display:inline-block;padding:10px 0;text-decoration:none;background:linear-gradient(currentColor,currentColor) 50% 82%/0 1px no-repeat;transition:background-size .5s var(--ease)}
+.bar a:hover{background-size:100% 1px}
+
+.hero{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden}
+.hero canvas{position:absolute;inset:0}
+.hero h1{position:absolute;inset:0 0 18%;display:grid;place-items:center;font-size:31vw;font-weight:500;text-transform:uppercase}
+.gl .hero h1{opacity:0} /* the shader draws the name; this stays for assistive tech and as the fallback */
+.ask{position:absolute;inset:auto var(--gut) clamp(22px,4vh,40px);display:grid;grid-template-columns:1fr 1fr;align-items:end;pointer-events:none}
+.ask h2{font-size:clamp(34px,3.7vw,72px);font-style:italic}
+.reply{justify-self:end;text-align:right;max-width:21em;pointer-events:auto}
+.reply p{min-height:4.65em;display:grid;align-items:end;margin-bottom:16px}
+.choices{display:flex;justify-content:flex-end}
+.choices button{font:500 17px "Hanken Grotesk",system-ui,sans-serif;color:inherit;background:var(--paper);border:1px solid var(--ink);border-radius:0;min-height:46px;padding:0 20px;margin-left:-1px;cursor:pointer;white-space:nowrap;transition:background .3s,color .3s}
+.choices button:hover,.choices [aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.choices button:focus-visible{position:relative;z-index:1}
+
+.fold{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:clamp(80px,11vw,190px) 0;perspective:1600px;overflow:clip}
+.fold::before{content:"";position:absolute;left:50%;inset-block:0;border-left:1px solid #1A125055;transform-origin:top}
+.fold div{padding:0 clamp(14px,5vw,100px)}
+.left{text-align:right;transform-origin:100% 50%}
+.right{transform-origin:0 50%}
+.fold h2{font-size:clamp(min(11vw,64px),9.6vw,210px);margin-bottom:.3em}
+.right h2{font-style:italic;color:var(--red)}
+.fold p{max-width:25em;font-size:clamp(16px,1.4vw,24px)}
+.left p{margin-left:auto}
+
+.plates{max-width:1680px;margin:auto;padding:20px var(--gut) clamp(90px,11vw,180px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:32px;row-gap:110px}
+.plates article{display:grid;gap:30px;align-content:start}
+.card{background:#fff;overflow:hidden;box-shadow:0 30px 60px -34px #1A125066;transition:transform .9s var(--ease),box-shadow .9s var(--ease)}
+.card:hover{transform:rotate(-.8deg) scale(1.012);box-shadow:0 50px 80px -40px #1A125088}
+.plates h2{font-size:clamp(38px,4.2vw,72px)}
+.role{font-weight:600;margin:12px 0 14px}
+.plates li+li{margin-top:8px}
+.plates ul{max-width:33em}
+.p1{grid-column:1/-1;grid-template-columns:7fr 5fr;align-items:end}
+.p1 .card{aspect-ratio:1.22}
+.p2{grid-column:2/7}
+.p3{grid-column:8/13;margin-top:190px}
+.p2 .card,.p3 .card{aspect-ratio:.86}
+
+.skills{background:var(--red);color:#fff;padding:clamp(80px,9.4vw,170px) 0}
+.skills li{display:grid;grid-template-columns:1fr 1fr;align-items:center;font:400 clamp(19px,3.1vw,60px)/1.12 var(--serif);letter-spacing:-.025em;padding:.13em 0}
+.skills span{padding:0 clamp(12px,1.8vw,34px)}
+.skills span:first-child{text-align:right}
+.skills span{transition:translate .6s var(--ease)}
+@media(hover:hover){.skills li:hover{font-style:italic}.skills li:hover span:first-child{translate:-.35em}.skills li:hover span:last-child{translate:.35em}}
+.skills p{text-align:center;margin-top:clamp(44px,4.6vw,80px);padding:0 24px;font-size:20px}
+
+.end{position:relative;height:100vh;height:100svh;min-height:620px;max-height:1100px;background:var(--ink);color:var(--paper);text-align:center;overflow:hidden}
+.end canvas{position:absolute;inset:0}
+.invite{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:clamp(24px,3vw,44px)}
+.end h2{font-size:clamp(54px,9.4vw,190px);max-width:6.2em}
+.mail{font-size:clamp(20px,1.9vw,32px);padding:12px;text-decoration-thickness:1px;text-underline-offset:7px;transition:transform .5s var(--ease)}
+.mail:hover{text-decoration-thickness:2px}
+.end :focus-visible{outline-color:var(--paper)}
+.sign{position:absolute;inset:auto var(--gut) 26px;display:flex;justify-content:space-between}
+
+@media(max-width:900px){
+  .ask{grid-template-columns:1fr;gap:14px}
+  .reply{justify-self:start;text-align:left;display:flex;flex-direction:column-reverse}
+  .reply p{margin:12px 0 0;min-height:4.65em;align-items:start}
+  .choices{justify-content:flex-start;padding-left:1px}
+}
+@media(max-width:760px){
+  .bar{font-size:16px;padding-block:8px}
+  .bar nav{gap:clamp(10px,4.4vw,18px)}
+  .reply{font-size:16px}
+  .choices button{padding:0 14px;font-size:16px}
+  .plates{row-gap:64px;column-gap:0}
+  .plates article{grid-column:1/-1;grid-template-columns:1fr;margin:0;gap:24px}
+  .p1 .card{aspect-ratio:1}
+  .plates .p2{margin-right:36px}
+  .plates .p3{margin-left:36px}
+  .skills li{padding:7px 0}
+  .sign{font-size:16px}
+}
+
+/* Motion: everything opens from the fold. Without support or with reduced motion, the page is simply finished. */
+@media(prefers-reduced-motion:no-preference){
+  .bar,.ask h2,.reply{animation:rise 1.2s .9s var(--ease) backwards}
+  .reply{animation-delay:1.15s}
+  #answer.swap{animation:rise .6s var(--ease)}
+  @keyframes rise{from{opacity:0;translate:0 18px}}
+  @supports(animation-timeline:view()){
+    .left,.right,.fold::before,.card,.text,.skills,.skills span,.invite h2{animation:both linear;animation-timeline:view()}
+    .left{animation-name:shut-l;animation-range:entry 0% cover 48%}
+    .right{animation-name:shut-r;animation-range:entry 0% cover 48%}
+    .fold::before{animation-name:draw;animation-range:entry 0% cover 45%}
+    .card{animation-name:drift;animation-range:cover}
+    .text{animation-name:up;animation-range:entry 0% entry 90%}
+    .skills{animation-name:open;animation-range:entry 0% entry 75%}
+    .skills span:first-child{animation-name:from-l;animation-range:entry 0% cover 34%}
+    .skills span:last-child{animation-name:from-r;animation-range:entry 0% cover 34%}
+    .invite h2{animation-name:close;animation-range:entry 0% cover 50%}
+  }
+  @keyframes shut-l{from{transform:rotateY(78deg);opacity:.2}}
+  @keyframes shut-r{from{transform:rotateY(-78deg);opacity:.2}}
+  @keyframes draw{from{transform:scaleY(0)}}
+  @keyframes drift{from{translate:0 44px}to{translate:0 -44px}}
+  @keyframes up{from{opacity:0;translate:0 40px}}
+  @keyframes open{from{clip-path:inset(0 42%)}to{clip-path:inset(0)}}
+  @keyframes from-l{from{transform:translateX(-30%);opacity:0}}
+  @keyframes from-r{from{transform:translateX(30%);opacity:0}}
+  @keyframes close{from{letter-spacing:.1em;opacity:0}}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition:none!important}}
