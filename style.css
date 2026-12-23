@@ -64,7 +64,7 @@ canvas{display:block;width:100%;height:100%}
 
 .skills{background:var(--red);color:#fff;padding:clamp(80px,9.4vw,170px) 0}
 .skills li{display:grid;grid-template-columns:1fr 1fr;align-items:center;font:400 clamp(19px,3.1vw,60px)/1.12 var(--serif);letter-spacing:-.025em;padding:.13em 0}
-.skills span{padding:0 clamp(12px,1.8vw,34px)}
+.skills span{padding:0 clamp(12px,1.8vw,34px);white-space:pre-line;pointer-events:none} /* the text box overlaps the row above; only rows take the hover */
 .skills span:first-child{text-align:right}
 .skills span{transition:translate .6s var(--ease)}
 @media(hover:hover){.skills li:hover{font-style:italic}.skills li:hover span:first-child{translate:-.35em}.skills li:hover span:last-child{translate:.35em}}

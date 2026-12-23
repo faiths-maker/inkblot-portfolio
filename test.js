@@ -39,6 +39,35 @@ const server = require('http').createServer((q, r) => {
     if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/${w}.png`, fullPage: true });
     await p.close();
   }));
+  // Skills: a real cursor on the bottom edge of every row must not change any row's height or line breaks
+  const widths = [320, 376, 440, 480, 544, 768, 1024, 1440, 1920, 2560];
+  await Promise.all([0, 1].map(async (half) => {
+    const s = await open(1440, 900, { reducedMotion: 'reduce' });
+    for (const w of widths.filter((_, i) => i % 2 === half)) {
+      await s.setViewportSize({ width: w, height: 900 });
+      await s.mouse.move(1, 1);
+      await s.evaluate(async () => {
+        await document.fonts.ready;
+        document.querySelector('.skills ul').scrollIntoView({ block: 'center', behavior: 'instant' });
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      });
+      const look = () => s.evaluate(() => JSON.stringify([...document.querySelectorAll('.skills li')].map((li) => [li.offsetHeight, ...[...li.children].map((c) => {
+        const r = document.createRange();
+        return c.textContent.split(/\s/).map((word) => { const i = c.textContent.indexOf(word); r.setStart(c.firstChild, i); r.setEnd(c.firstChild, i + 1); return Math.round((r.getBoundingClientRect().top - li.getBoundingClientRect().top) / 12); });
+      })])));
+      const rest = await look();
+      for (const li of await s.locator('.skills li').all()) {
+        const b = await li.boundingBox();
+        for (const dx of [0, 1, 0]) {
+          await s.mouse.move(w / 2 - 40 + dx, b.y + b.height - 2);
+          await s.waitForTimeout(20);
+          assert.equal(await li.evaluate((e) => getComputedStyle(e).fontStyle), 'italic', `row stays hovered at ${w}`);
+          assert.equal(await look(), rest, `skills hold still on hover at ${w}`);
+        }
+      }
+    }
+    await s.close();
+  }));
   const p = await browser.newPage();
   await p.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, ...a) { return k === 'webgl' ? null : g.call(this, k, ...a); }; });
   await p.goto(url);

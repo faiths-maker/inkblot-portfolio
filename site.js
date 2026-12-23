@@ -155,3 +155,17 @@ mail.addEventListener('pointermove', (e) => {
 mail.addEventListener('pointerleave', () => { mail.style.transform = ''; });
 
 requestAnimationFrame(tick);
+
+// Skills turn italic on hover, and the italic is narrower. Fix the upright line breaks in place,
+// or a row loses a line, shrinks away from the cursor, and flickers.
+const skills = document.querySelector('.skills ul');
+const holdLines = () => skills.querySelectorAll('span').forEach((span) => {
+  span.style.fontStyle = 'normal';
+  span.textContent = span.textContent.replace(/\n/g, ' ');
+  const node = span.firstChild, range = document.createRange();
+  const top = (i) => { range.setStart(node, i); range.setEnd(node, i + 1); return range.getBoundingClientRect().top; };
+  const text = [...node.data].map((c, i) => c === ' ' && top(i + 1) > top(i - 1) + 1 ? '\n' : c).join('');
+  span.textContent = text;
+  span.style.fontStyle = '';
+});
+document.fonts.ready.then(() => new ResizeObserver(holdLines).observe(skills));
